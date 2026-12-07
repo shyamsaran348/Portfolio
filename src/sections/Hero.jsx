@@ -4,18 +4,18 @@ import { personalData } from '../data/personalData';
 const Hero = () => {
   const { name, headline, bio, location, availability, resume, contact, experience, publications } = personalData;
   const current = experience[0];
-  const latestPaper = publications[0];
+  const paper = publications.find((p) => p.highlight) ?? publications[0];
 
   const facts = [
     { term: 'Now', detail: `${current.title}, ${current.company}` },
     {
-      term: 'Latest paper',
+      term: 'Recent paper',
       detail: (
         <>
-          <a href={latestPaper.link} target="_blank" rel="noopener noreferrer" className="link">
-            Safety-certified maternal triage
+          <a href={paper.link} target="_blank" rel="noopener noreferrer" className="link">
+            {paper.highlight?.label ?? paper.title}
           </a>
-          <span className="text-graphite">, {latestPaper.publisher} ICCVBIC {latestPaper.year}</span>
+          <span className="text-graphite">, {paper.highlight?.venue ?? `${paper.publisher} ${paper.year}`}</span>
         </>
       )
     },

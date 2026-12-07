@@ -4,7 +4,7 @@ export const personalData = {
   location: 'Chennai, India',
   headline:
     'I build machine-learning systems and the full-stack software that puts them in front of people.',
-  bio: 'Final-year B.Tech Information Technology student at SSN College of Engineering, Chennai. I work across applied ML research and production web engineering: four peer-reviewed papers in IEEE and Springer venues, and software shipped for the Highways Department of the Government of Tamil Nadu.',
+  bio: 'Final-year B.Tech Information Technology student at SSN College of Engineering, Chennai. I work across applied ML research and production web engineering: five peer-reviewed papers in IEEE, Springer and Elsevier venues, and software shipped for the Highways Department of the Government of Tamil Nadu.',
   availability: 'Open to SDE and ML engineering roles starting 2027.',
   resume: '/nov.pdf',
   education: {
@@ -165,6 +165,16 @@ export const personalData = {
   ],
   publications: [
     {
+      title: 'Breast cancer in the precision oncology era: therapeutic advances, challenges, and future directions',
+      journal: 'Cancer Treatment and Research Communications, vol. 49, 101556',
+      publisher: 'Elsevier',
+      year: '2026',
+      link: 'https://www.sciencedirect.com/science/article/pii/S2468294226004661',
+      doi: '10.1016/j.ctarc.2026.101556',
+      authors: 'Krithikha Sanju Saravanan, Baghavathi Priya S, Abid Shaheer, Shyam Saran P, Nur Haliza H',
+      description: 'An open-access review of therapeutic advances in breast cancer treatment in the era of precision oncology, covering the open challenges and future directions for the field.'
+    },
+    {
       title: 'A Safety-Certified Framework for Maternal Triage: Integrating Conformal Prediction and Cost-Sensitive Objective Optimization',
       journal: '7th International Conference on Computational Vision and Bio Inspired Computing (ICCVBIC)',
       publisher: 'IEEE',
@@ -172,6 +182,7 @@ export const personalData = {
       link: 'https://ieeexplore.ieee.org/document/11688559',
       doi: '10.1109/ICCVBIC71195.2026.11688559',
       authors: 'Kalaichelvi Nallusamy, Krithikha Sanju S, Shyam Saran P, Santhoshkumar R',
+      highlight: { label: 'Safety-certified maternal triage', venue: 'IEEE ICCVBIC 2026' },
       description: 'Calibrated CatBoost + LightGBM stacking with cross-conformal prediction. The framework defers 21.67% of uncertain cases to expert review, reaches 91.82% accuracy on accepted cases, and eliminates catastrophic false negatives for high-risk obstetric emergencies across 100 clinically sampled patients.'
     },
     {
