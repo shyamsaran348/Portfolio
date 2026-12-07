@@ -24,8 +24,9 @@ const Hero = () => {
   ];
 
   return (
-    <section id="top" className="bg-gradient-to-b from-mist via-mist/50 to-paper">
-      <div className="page pb-16 pt-32 md:pb-24 md:pt-44">
+    <section id="top" className="hero-bg relative overflow-hidden">
+      <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="page relative pb-16 pt-32 md:pb-24 md:pt-44">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-8">
             <h1 className="rise text-5xl font-normal tracking-tight sm:text-6xl md:text-7xl">{name}</h1>
@@ -72,7 +73,7 @@ const Hero = () => {
           </div>
 
           <aside className="rise lg:col-span-4 lg:pt-3" style={{ animationDelay: '320ms' }} aria-label="At a glance">
-            <dl className="divide-y divide-rule border-y border-rule text-[15px]">
+            <dl className="divide-y divide-[#D5DBEA] rounded-xl border border-white/80 bg-white/65 px-5 text-[15px] shadow-[0_1px_2px_rgba(21,23,28,0.04),0_12px_32px_-12px_rgba(35,64,200,0.18)] backdrop-blur-sm">
               {facts.map(({ term, detail }) => (
                 <div key={term} className="py-4">
                   <dt className="text-sm text-graphite">{term}</dt>

@@ -51,8 +51,8 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 bg-paper/80 backdrop-blur-md transition-[border-color] ${
-        scrolled || isOpen ? 'border-b border-rule' : 'border-b border-transparent'
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
+        scrolled || isOpen ? 'border-rule bg-paper/85 backdrop-blur-md' : 'border-transparent bg-transparent'
       }`}
     >
       <nav className="page flex h-16 items-center justify-between" aria-label="Main">
