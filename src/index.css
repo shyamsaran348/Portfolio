@@ -48,6 +48,12 @@
   }
 }
 
+/* Divider lines need more contrast on the tinted bands. */
+.bg-mist .border-rule,
+.bg-mist .divide-rule > :not([hidden]) ~ :not([hidden]) {
+  border-color: #C8D0E1;
+}
+
 /* One entrance moment, in the hero only. */
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }

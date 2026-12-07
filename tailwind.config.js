@@ -9,7 +9,7 @@ export default {
         ink: '#15171C',
         graphite: '#5A606B',
         rule: '#DDDFE3',
-        mist: '#E8EDF7',
+        mist: '#DEE5F3',
         cobalt: { DEFAULT: '#2340C8', dark: '#1A2F96' }
       },
       fontFamily: {
