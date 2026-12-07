@@ -8,7 +8,10 @@ export const accents = [
     link: 'hover:text-[#2340C8]',
     dot: 'bg-[#2340C8]',
     bar: 'from-[#2340C8] to-[#2340C8]/30',
-    marker: 'marker:text-[#2340C8]/60'
+    marker: 'marker:text-[#2340C8]/60',
+    border: 'border-[#2340C8]/40',
+    hoverTitle: 'hover:text-[#2340C8]',
+    linkText: 'text-[#2340C8] decoration-[#2340C8]/30 hover:decoration-[#2340C8]'
   },
   {
     text: 'text-[#6A3BC4]',
@@ -17,7 +20,10 @@ export const accents = [
     link: 'hover:text-[#6A3BC4]',
     dot: 'bg-[#6A3BC4]',
     bar: 'from-[#6A3BC4] to-[#6A3BC4]/30',
-    marker: 'marker:text-[#6A3BC4]/60'
+    marker: 'marker:text-[#6A3BC4]/60',
+    border: 'border-[#6A3BC4]/40',
+    hoverTitle: 'hover:text-[#6A3BC4]',
+    linkText: 'text-[#6A3BC4] decoration-[#6A3BC4]/30 hover:decoration-[#6A3BC4]'
   },
   {
     text: 'text-[#0B7480]',
@@ -26,7 +32,10 @@ export const accents = [
     link: 'hover:text-[#0B7480]',
     dot: 'bg-[#0B7480]',
     bar: 'from-[#0B7480] to-[#0B7480]/30',
-    marker: 'marker:text-[#0B7480]/60'
+    marker: 'marker:text-[#0B7480]/60',
+    border: 'border-[#0B7480]/40',
+    hoverTitle: 'hover:text-[#0B7480]',
+    linkText: 'text-[#0B7480] decoration-[#0B7480]/30 hover:decoration-[#0B7480]'
   },
   {
     text: 'text-[#B5306A]',
@@ -35,6 +44,9 @@ export const accents = [
     link: 'hover:text-[#B5306A]',
     dot: 'bg-[#B5306A]',
     bar: 'from-[#B5306A] to-[#B5306A]/30',
-    marker: 'marker:text-[#B5306A]/60'
+    marker: 'marker:text-[#B5306A]/60',
+    border: 'border-[#B5306A]/40',
+    hoverTitle: 'hover:text-[#B5306A]',
+    linkText: 'text-[#B5306A] decoration-[#B5306A]/30 hover:decoration-[#B5306A]'
   }
 ];
