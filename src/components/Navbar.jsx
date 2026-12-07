@@ -52,7 +52,7 @@ const Navbar = () => {
   }, [isOpen]);
 
   const linkClass = (item) =>
-    `rounded-full px-3 py-1.5 transition-colors ${
+    `press rounded-full px-3 py-1.5 ${
       active === item.id ? `${item.active} font-medium` : 'text-graphite hover:bg-ink/5 hover:text-ink'
     }`;
 
@@ -60,7 +60,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-200 ${
         solid ? 'bg-white/75 shadow-[0_6px_24px_-12px_rgba(35,64,200,0.25)] backdrop-blur-md' : 'bg-transparent'
       }`}
     >
@@ -90,7 +90,7 @@ const Navbar = () => {
             href={personalData.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn ml-3 bg-gradient-to-r from-[#2340C8] to-[#6A3BC4] py-1.5 text-white shadow-sm transition-opacity hover:opacity-90"
+            className="btn-primary ml-3 min-h-[36px]"
           >
             Résumé
           </a>
@@ -98,7 +98,7 @@ const Navbar = () => {
 
         <button
           type="button"
-          className="-mr-2 rounded-lg p-2 text-ink hover:bg-ink/5 md:hidden"
+          className="press -mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:bg-ink/5 md:hidden"
           onClick={() => setIsOpen((v) => !v)}
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
@@ -110,7 +110,7 @@ const Navbar = () => {
 
       {/* Accent line once the page has scrolled. */}
       <div
-        className={`h-px bg-gradient-to-r from-[#2340C8]/60 via-[#6A3BC4]/60 to-[#0B7480]/60 transition-opacity duration-300 ${
+        className={`h-px bg-gradient-to-r from-[#2340C8]/60 via-[#6A3BC4]/60 to-[#0B7480]/60 transition-opacity duration-200 ${
           solid ? 'opacity-100' : 'opacity-0'
         }`}
         aria-hidden="true"
@@ -137,9 +137,9 @@ const Navbar = () => {
                 href={personalData.resume}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn w-full bg-gradient-to-r from-[#2340C8] to-[#6A3BC4] text-white"
+                className="btn-primary w-full"
               >
-                Résumé (PDF)
+                Download résumé
               </a>
             </li>
           </ul>

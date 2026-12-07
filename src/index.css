@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Emil Kowalski's curves: strong ease-out for UI, ease-in-out for on-screen movement. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -34,11 +40,21 @@
   .link {
     @apply text-cobalt underline decoration-cobalt/30 underline-offset-[3px] transition-colors hover:decoration-cobalt;
   }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium transition-colors;
+  /* Anything pressable answers the press: a quick 0.97 scale. */
+  .press {
+    transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
   }
+  .press:active {
+    transform: scale(0.97);
+  }
+  .btn {
+    @apply press inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-4 text-sm font-medium;
+  }
+  /* The one primary button style, used in the hero and the navbar. */
   .btn-primary {
-    @apply btn bg-cobalt text-white shadow-sm hover:bg-cobalt-dark;
+    @apply btn bg-gradient-to-r from-[#2340C8] to-[#6A3BC4] text-white shadow-sm hover:opacity-90;
   }
   .btn-secondary {
     @apply btn border border-rule bg-white text-ink hover:border-ink;
@@ -85,33 +101,41 @@
   border-color: #C8D0E1;
 }
 
-/* One entrance moment, in the hero only. */
+/* Hero entrance, once per visit. The lead (the name) travels furthest;
+   support elements travel less (--rise-y). Delays are set per element and shrink. */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(var(--rise-y, 12px)); }
   to   { opacity: 1; transform: none; }
 }
 .rise {
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: rise 0.6s var(--ease-out) both;
 }
 
-/* Scroll reveal: elements with data-reveal fade up as they enter the viewport.
-   Set --i on an element to stagger it within a list. */
-[data-reveal] {
+/* Scroll reveal: one entrance per container. useReveal sets --d so items that
+   arrive together stagger with shrinking gaps. The hidden state needs the
+   `js` class (set by an inline script in index.html), so without JavaScript,
+   and for crawlers, every element stays visible. */
+.js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(12px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: calc(var(--i, 0) * 70ms);
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+  transition-delay: var(--d, 0ms);
 }
-[data-reveal].is-visible {
+.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
 
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+/* Reduced motion: keep the fades, drop the movement and the delays. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise { animation: none; }
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  .rise { animation: fade 0.3s ease both; animation-delay: 0ms !important; }
+  .js [data-reveal] { transform: none; transition: opacity 0.3s ease; transition-delay: 0ms; }
+  .press:active { transform: none; }
 }

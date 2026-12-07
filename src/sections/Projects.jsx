@@ -1,10 +1,11 @@
-import { FileText, Github, Globe } from 'lucide-react';
+import { ArrowRight, FileText, Github, Globe } from 'lucide-react';
 import Section from '../components/Section';
 import { personalData } from '../data/personalData';
 import { accents } from '../data/accents';
 
 const ProjectLinks = ({ project, hover = 'hover:text-cobalt' }) => {
   const links = [
+    project.slug && { href: `/work/${project.slug}/`, label: 'Case study', Icon: ArrowRight, internal: true },
     project.paper && { href: project.paper, label: 'Paper', Icon: FileText },
     project.repo && { href: project.repo, label: 'Code', Icon: Github },
     project.demo && { href: project.demo, label: 'Live site', Icon: Globe }
@@ -12,14 +13,13 @@ const ProjectLinks = ({ project, hover = 'hover:text-cobalt' }) => {
 
   if (!links.length) return null;
   return (
-    <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-      {links.map(({ href, label, Icon }) => (
+    <ul className="-my-3 flex flex-wrap gap-x-5 text-sm">
+      {links.map(({ href, label, Icon, internal }) => (
         <li key={label}>
           <a
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-1.5 font-medium text-ink transition-colors ${hover}`}
+            {...(!internal && { target: '_blank', rel: 'noopener noreferrer' })}
+            className={`press inline-flex min-h-[44px] items-center gap-1.5 font-medium text-ink ${hover}`}
           >
             <Icon size={15} aria-hidden="true" />
             {label}
@@ -82,7 +82,7 @@ const Projects = () => {
         })}
       </ol>
 
-      <h3 data-reveal className="mt-16 font-sans text-base font-semibold">
+      <h3 className="mt-16 font-sans text-base font-semibold">
         Other projects
       </h3>
       <ul

@@ -36,7 +36,7 @@ const About = () => {
           </div>
         </div>
 
-        <div data-reveal style={{ '--i': 1 }} className={`${card} p-6 lg:col-span-3`}>
+        <div data-reveal className={`${card} p-6 lg:col-span-3`}>
           <SubHeading>Skills</SubHeading>
           <dl className="mt-4 space-y-4">
             {skills.map((group, index) => {
@@ -62,7 +62,7 @@ const About = () => {
       </div>
 
       <div className="mt-12">
-        <h3 data-reveal className="font-sans text-base font-semibold">
+        <h3 className="font-sans text-base font-semibold">
           Certifications
         </h3>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -72,7 +72,6 @@ const About = () => {
               <li
                 key={cert.name}
                 data-reveal
-                style={{ '--i': index % 3 }}
                 className={`${card} flex flex-col p-5 transition-shadow hover:shadow-[0_1px_2px_rgba(21,23,28,0.04),0_18px_40px_-16px_rgba(35,64,200,0.35)]`}
               >
                 <div className="flex items-center justify-between gap-3">
@@ -91,7 +90,7 @@ const About = () => {
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium ${accent.text} hover:underline`}
+                    className={`press mt-auto inline-flex min-h-[44px] items-center gap-1.5 pt-2 text-sm font-medium ${accent.text} hover:underline`}
                   >
                     <ExternalLink size={14} aria-hidden="true" />
                     View certificate

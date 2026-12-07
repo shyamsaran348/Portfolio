@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Check, Copy, Download, Github, Linkedin, Phone } from 'lucide-react';
+import { Check, Copy, Download, Github, Linkedin } from 'lucide-react';
 import { personalData } from '../data/personalData';
+import { formatDate, yearOf } from '../data/format';
+
+/* global __SITE_UPDATED__ */
 
 const Contact = () => {
-  const { email, phone, linkedin, github } = personalData.contact;
+  const { email, linkedin, github } = personalData.contact;
   const [copied, setCopied] = useState(false);
 
   const copyEmail = async () => {
@@ -19,7 +22,6 @@ const Contact = () => {
   const channels = [
     { label: 'LinkedIn', detail: 'Connect', href: linkedin, Icon: Linkedin, tone: 'bg-[#8EA2FF]/20 text-[#B8C5FF]', external: true },
     { label: 'GitHub', detail: 'See the code', href: github, Icon: Github, tone: 'bg-[#B9A0FF]/20 text-[#D4C4FF]', external: true },
-    { label: 'Phone', detail: phone, href: `tel:${phone.replace(/\s/g, '')}`, Icon: Phone, tone: 'bg-[#6FD3DC]/20 text-[#9BE5EC]' },
     { label: 'Résumé', detail: 'Download PDF', href: personalData.resume, Icon: Download, tone: 'bg-[#F59BC0]/20 text-[#F8BCD4]', download: true }
   ];
 
@@ -49,21 +51,21 @@ const Contact = () => {
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-sm text-white/85 backdrop-blur-sm transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-white"
+            className="press inline-flex h-11 items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-4 text-sm text-white/85 backdrop-blur-sm transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-white"
           >
             {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
             <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
 
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-3 sm:grid-cols-3">
           {channels.map(({ label, detail, href, Icon, tone, external, download }) => (
             <li key={label}>
               <a
                 href={href}
                 {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
                 {...(download && { download: true })}
-                className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm transition-colors hover:border-white/25 hover:bg-white/[0.12] focus-visible:outline-white"
+                className="press flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.06] p-4 backdrop-blur-sm hover:border-white/25 hover:bg-white/[0.12] focus-visible:outline-white"
               >
                 <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${tone}`} aria-hidden="true">
                   <Icon size={18} />
@@ -79,9 +81,12 @@ const Contact = () => {
 
         <div className="mt-20 flex flex-col justify-between gap-2 border-t border-white/15 pt-6 text-sm text-white/55 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {personalData.name}
+            © {yearOf(__SITE_UPDATED__)} {personalData.name}
           </p>
-          <p>{personalData.location}</p>
+          <p>
+            {personalData.location} · Updated{' '}
+            <time dateTime={__SITE_UPDATED__}>{formatDate(__SITE_UPDATED__)}</time>
+          </p>
         </div>
       </div>
     </footer>

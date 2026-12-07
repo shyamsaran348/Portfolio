@@ -1,12 +1,18 @@
 export const personalData = {
   name: 'Shyam Saran P',
+  // Other forms of the name used on papers; listed in the page's structured data.
+  alternateNames: ['P. Shyam Saran', 'P Shyam Saran'],
+  // The live address, without a trailing slash, for example 'https://shyamsaran.dev'.
+  // Used for the canonical URL, share tags and sitemap. The build also reads the
+  // SITE_URL environment variable, and Vercel's and Netlify's own variables.
+  siteUrl: '',
   role: 'Software engineer and ML researcher',
   location: 'Chennai, India',
   headline:
     'I build machine-learning systems and the full-stack software that puts them in front of people.',
-  bio: 'Final-year B.Tech Information Technology student at SSN College of Engineering, Chennai. I work across applied ML research and production web engineering: five peer-reviewed papers in IEEE, Springer and Elsevier venues, and software shipped for the Highways Department of the Government of Tamil Nadu.',
+  bio: 'I’m Shyam Saran P, a final-year B.Tech Information Technology student at SSN College of Engineering, Chennai. I work across applied ML research and production web engineering: five peer-reviewed papers in IEEE, Springer and Elsevier venues, and software shipped for the Highways Department of the Government of Tamil Nadu.',
   availability: 'Open to SDE and ML engineering roles starting 2027.',
-  resume: '/nov.pdf',
+  resume: '/Shyam-Saran-P-Resume.pdf',
   education: {
     degree: 'B.Tech, Information Technology',
     college: 'SSN College of Engineering, Chennai',
@@ -82,6 +88,7 @@ export const personalData = {
   projects: [
     {
       title: 'Maternal Health Risk Prediction',
+      slug: 'maternal-health-risk-prediction',
       featured: true,
       summary:
         'A triage platform that predicts maternal mortality risk so high-risk patients are seen first. Soft-voting ensemble with SHAP explanations for clinicians, trained with iterative SMOTE.',
@@ -92,7 +99,11 @@ export const personalData = {
     },
     {
       title: 'ERHIF: Heritage Intelligence Framework',
+      slug: 'erhif-heritage-intelligence',
       featured: true,
+      // Search-result description for the case-study page (160 characters or fewer).
+      description:
+        'Multi-task DenseNet201 that classifies 23 Indian monuments and their architectural styles, with Grad-CAM explanations. 97.47% monument accuracy.',
       summary:
         'Multi-task DenseNet201 that classifies 23 Indian monuments and their 5 architectural styles at once, with Grad-CAM maps so archaeologists can see why.',
       metric: { value: '97.47%', label: 'monument accuracy, 98.73% on style' },
@@ -101,6 +112,7 @@ export const personalData = {
     },
     {
       title: 'Reddit Rule-Violation Detection',
+      slug: 'reddit-rule-violation-detection',
       featured: true,
       summary:
         'Multi-label classifier for subreddit rule violations under scarce, imbalanced labels. LLM-generated synthetic data feeds a CatBoost stacking ensemble.',
@@ -110,7 +122,10 @@ export const personalData = {
     },
     {
       title: 'AI Exam Proctoring Portal',
+      slug: 'ai-exam-proctoring',
       featured: true,
+      description:
+        'Online exam portal that flags malpractice in real time with computer vision (ResNet, Bi-LSTM, GRU). 0.9992 validation ROC-AUC for anomaly detection.',
       status: 'In progress',
       summary:
         'Online examination portal that flags malpractice in real time using computer vision: ResNet features with Bi-LSTM and GRU sequence models.',
@@ -168,7 +183,7 @@ export const personalData = {
       title: 'Breast cancer in the precision oncology era: therapeutic advances, challenges, and future directions',
       journal: 'Cancer Treatment and Research Communications, vol. 49, 101556',
       publisher: 'Elsevier',
-      year: '2026',
+      date: '2026',
       link: 'https://www.sciencedirect.com/science/article/pii/S2468294226004661',
       doi: '10.1016/j.ctarc.2026.101556',
       authors: 'Krithikha Sanju Saravanan, Baghavathi Priya S, Abid Shaheer, Shyam Saran P, Nur Haliza H',
@@ -178,7 +193,7 @@ export const personalData = {
       title: 'A Safety-Certified Framework for Maternal Triage: Integrating Conformal Prediction and Cost-Sensitive Objective Optimization',
       journal: '7th International Conference on Computational Vision and Bio Inspired Computing (ICCVBIC)',
       publisher: 'IEEE',
-      year: '2026',
+      date: '2026-08-06',
       link: 'https://ieeexplore.ieee.org/document/11688559',
       doi: '10.1109/ICCVBIC71195.2026.11688559',
       authors: 'Kalaichelvi Nallusamy, Krithikha Sanju S, Shyam Saran P, Santhoshkumar R',
@@ -189,7 +204,7 @@ export const personalData = {
       title: 'Explainable and Robust Heritage Intelligence Framework (ERHIF): A Multi-Task Deep Learning Approach for Hierarchical Classification of Indian Monuments',
       journal: 'International Journal of Advanced Science and Engineering (IJASE)',
       publisher: 'Mahendra Publications',
-      year: '2026',
+      date: '2026-06-29',
       link: 'https://doi.org/10.29294/IJASE.12.4.2026.6492-6509',
       doi: '10.29294/IJASE.12.4.2026.6492-6509',
       authors: 'Krithikha Sanju Saravanan, S. Baghavathi Priya, S. Kalavathi, P. Shyam Saran, Sanjana Suriyanarayanan',
@@ -199,7 +214,7 @@ export const personalData = {
       title: 'Reddit Rule-Violation Classification Using LLM-Assisted Data Augmentation and Multi-Model Evaluation',
       journal: 'International Conference on Data Science, Agents and Artificial Intelligence (ICDSAAI)',
       publisher: 'IEEE',
-      year: '2026',
+      date: '2026-05-11',
       link: 'https://ieeexplore.ieee.org/abstract/document/11505180',
       doi: '10.1109/ICDSAAI69492.2026.11505180',
       authors: 'S Krithikha Sanju, R Santhoshkumar, P Shyam Saran',
@@ -209,24 +224,25 @@ export const personalData = {
       title: 'A comprehensive review of deep learning techniques for object detection and image enhancement in marine vision systems',
       journal: 'Marine Systems & Ocean Technology',
       publisher: 'Springer Nature',
-      year: '2026',
+      date: '2026-04-14',
       link: 'https://link.springer.com/article/10.1007/s40868-026-00223-1',
+      doi: '10.1007/s40868-026-00223-1',
       authors: 'S. Mohanavalli, Krithikha Sanju Saravanan, R. Santhoshkumar, P. Shyam Saran',
       description: 'Reviews 70 peer-reviewed papers (2015–2025) on CNN, transformer and hybrid architectures for underwater detection and enhancement, and outlines directions for edge deployment and self-supervised marine vision.'
     }
   ],
   certifications: [
     { name: 'Google Cloud Data Analytics', issuer: 'Google Cloud', year: '2026', link: '/certifications/google-cloud-data-analytics-certificate.png' },
-    { name: 'Data Analysis with Python', issuer: 'IBM Cognitive Class', year: '2025', link: '/certifications/IBM DA0101EN Certificate | Cognitive Class.pdf' },
-    { name: 'Introduction to Dark Web, Anonymity and Cryptocurrency', issuer: 'EC-Council', year: '2025', link: '/certifications/dvY1Oof1.pdf' },
+    { name: 'Data Analysis with Python', issuer: 'IBM Cognitive Class', year: '2025', link: '/certifications/IBM-DA0101EN-Certificate.pdf' },
+    { name: 'Introduction to Dark Web, Anonymity and Cryptocurrency', issuer: 'EC-Council', year: '2025', link: '/certifications/EC-Council-Dark-Web-Certificate.pdf' },
     { name: 'Machine Learning Internship', issuer: 'Corizo', year: '2025' },
     { name: 'Programming in Java', issuer: 'NPTEL', year: '2024' },
     { name: 'Python Bootcamp', issuer: 'Udemy', year: '2024' }
   ],
   contact: {
-    phone: '+91 9342438645',
     email: 'shyamsaran348@gmail.com',
     linkedin: 'https://www.linkedin.com/in/shyam-saran-6172442b7',
-    github: 'https://github.com/shyamsaran348'
+    github: 'https://github.com/shyamsaran348',
+    orcid: 'https://orcid.org/0009-0006-7317-3094'
   }
 };

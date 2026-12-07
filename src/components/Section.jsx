@@ -6,7 +6,7 @@ const Section = ({ id, title, intro, tinted = false, children }) => (
   >
     <div className="page grid gap-10 lg:grid-cols-12">
       <header className="lg:col-span-3">
-        <div className="lg:sticky lg:top-28" data-reveal>
+        <div className="lg:sticky lg:top-28">
           <h2 id={`${id}-title`} className="text-3xl font-normal tracking-tight md:text-4xl">
             {title}
           </h2>
