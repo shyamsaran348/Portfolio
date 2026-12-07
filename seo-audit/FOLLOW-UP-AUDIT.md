@@ -125,3 +125,42 @@ Scores use the same checklist and weights as the first audit. They are this audi
 - **5:** Case-study titles are now "<project> case study | Shyam Saran P". The ERHIF page uses "ERHIF case study: monument classification | Shyam Saran P" (57 characters).
 - **6:** Conference papers are typed as proceedings (`Book`). Case-study `Article`s now have `datePublished`, `dateModified` and `image`.
 - **7:** A branded `404.html` with `noindex` and no JavaScript.
+
+---
+
+# Third audit: after commit `1e0bf2d`
+
+**SEO health: 85/100 (was 81). GEO readiness: 74/100 (unchanged).**
+
+| Category | Weight | 2nd audit | Now | Why it moved |
+| --- | --- | --- | --- | --- |
+| Technical SEO | 22% | 85 | 92 | Asset caching, trailing-slash redirect, 4 security headers, real 404 |
+| Content quality | 23% | 78 | 78 | Case studies still 129–202 words |
+| On-page SEO | 20% | 88 | 93 | All titles 52–58 characters |
+| Schema | 10% | 85 | 90 | Proceedings typing; dates and image on case studies |
+| Performance (estimated) | 10% | 70 | 75 | About 100 KB less font; repeat visits served from cache |
+| AI search readiness | 10% | 80 | 80 | |
+| Images | 5% | 65 | 65 | Still no photo or figures |
+
+## Verified live
+
+- **Homepage:** 1,303 words in the raw HTML, one `<h1>`, a 51-character title and a 157-character description. It has canonical, Open Graph and Twitter tags, plus 7 schema entities.
+- **Case studies:** all 4 have a canonical tag, share tags, 3 schema entities and titles of 52–58 characters.
+- **404 page:** unknown URLs return a branded page with a 404 status and `noindex`.
+- **Crawl files and headers:** the sitemap lists 5 URLs. HSTS, `nosniff`, `Referrer-Policy`, `X-Frame-Options` and `Permissions-Policy` are all present.
+- **Caching:** hashed assets are cached for a year (`immutable`).
+
+## Still not measured
+
+- **Core Web Vitals:** PageSpeed Insights' shared daily quota is still used up. Run it yourself at pagespeed.web.dev, or retry tomorrow.
+- **Indexing and the grounding check:** unchanged; see above.
+
+## What's left (all need you)
+
+1. A better address: a free `*.vercel.app` alias or a custom domain.
+2. Google Search Console and Bing: verify the site and submit the sitemap.
+3. Fuller case studies: dataset, method, a results table and one figure each. This is the biggest remaining content and GEO gain.
+4. A headshot.
+5. The same display name and backlinks on GitHub, LinkedIn and ORCID.
+
+No code-only fixes remain from this audit.
