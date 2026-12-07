@@ -99,7 +99,7 @@ const CaseStudy = ({ project }) => {
                       )}
                     </p>
                     <p className="mt-1 text-sm leading-relaxed text-graphite">
-                      <em className="font-serif text-[15px] italic text-ink/80">{paper.journal}</em>, {paper.publisher},{' '}
+                      <em className="italic text-ink/80">{paper.journal}</em>, {paper.publisher},{' '}
                       <time dateTime={paper.date}>{formatDate(paper.date)}</time>.
                       {paper.doi && (
                         <>

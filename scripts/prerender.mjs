@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const server = join(root, 'dist-ssr');
 
-const { renderHome, pages, homeStructuredData, personalData, formatDate, siteUpdated } = await import(
+const { renderHome, renderNotFound, pages, homeStructuredData, personalData, formatDate, siteUpdated } = await import(
   pathToFileURL(join(server, 'entry-server.js')).href
 );
 
@@ -95,6 +95,20 @@ for (const page of pages) {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);
 }
+
+// 404 page: Vercel and Netlify serve dist/404.html for unknown URLs. Kept out
+// of search results with noindex, and like the case studies it has no JavaScript.
+writeFileSync(
+  join(dist, '404.html'),
+  template
+    .replace(/<title>.*?<\/title>/, `<title>Page not found | ${escape(personalData.name)}</title>`)
+    .replace(/\s*<meta name="description"[^>]*>/, '\n    <meta name="robots" content="noindex" />')
+    .replace(/\s*<!-- Scroll reveals[^]*?<\/script>/, '')
+    .replace(/\s*<script type="module"[^>]*><\/script>/g, '')
+    .replace(/\s*<link rel="modulepreload"[^>]*>/g, '')
+    .replace('<!--app-->', renderNotFound())
+    .replace('<!--seo-->', bodyFont ? `<link rel="preload" href="/assets/${bodyFont}" as="font" type="font/woff2" crossorigin />` : '')
+);
 
 // robots.txt: everything is public. The sitemap line needs an absolute URL.
 writeFileSync(

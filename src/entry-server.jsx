@@ -1,6 +1,7 @@
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
 import CaseStudy, { caseStudies, paperFor } from './pages/CaseStudy.jsx';
+import NotFound from './pages/NotFound.jsx';
 import { personalData } from './data/personalData';
 import { formatDate } from './data/format';
 import { caseStudyStructuredData, homeStructuredData } from './seo/structuredData';
@@ -10,6 +11,7 @@ import { caseStudyStructuredData, homeStructuredData } from './seo/structuredDat
 // Used only at build time by scripts/prerender.mjs, never shipped to the browser.
 
 export const renderHome = () => renderToString(<App />);
+export const renderNotFound = () => renderToString(<NotFound />);
 
 export const pages = caseStudies.map((project) => {
   const path = `/work/${project.slug}/`;
@@ -17,7 +19,7 @@ export const pages = caseStudies.map((project) => {
   return {
     path,
     name: project.title,
-    title: `${project.title}: case study by ${personalData.name}`,
+    title: project.seoTitle ?? `${project.title} case study | ${personalData.name}`,
     description:
       project.description ??
       `${project.summary.split('. ')[0].replace(/\.$/, '')}. ${project.metric.value} ${project.metric.label}.`,

@@ -7,6 +7,9 @@ import { personalData as d } from '../data/personalData';
 
 const personId = (site) => `${site}/#person`;
 
+// The day the case-study pages first went live.
+const CASE_STUDIES_PUBLISHED = '2026-12-07';
+
 const person = (site) => ({
   '@type': 'Person',
   '@id': personId(site),
@@ -31,7 +34,11 @@ const article = (site, pub) => ({
   author: pub.authors.split(', ').map((name) =>
     /(P\.? Shyam Saran|Shyam Saran P)/.test(name) ? { '@id': personId(site) } : { '@type': 'Person', name }
   ),
-  isPartOf: { '@type': 'Periodical', name: pub.journal.split(',')[0] },
+  // Conference papers sit in proceedings (a Book in schema.org); the rest in journals.
+  isPartOf: {
+    '@type': /conference/i.test(pub.journal) ? 'Book' : 'Periodical',
+    name: pub.journal.split(',')[0]
+  },
   publisher: { '@type': 'Organization', name: pub.publisher },
   abstract: pub.description,
   url: pub.link,
@@ -60,6 +67,9 @@ export const caseStudyStructuredData = (site, project, paper, path) => ({
       '@type': 'Article',
       headline: project.title,
       description: project.summary,
+      datePublished: CASE_STUDIES_PUBLISHED,
+      dateModified: __SITE_UPDATED__,
+      image: `${site}/og-image.png`,
       ...(site && { url: `${site}${path}` }),
       author: { '@id': personId(site) },
       about: project.tech,

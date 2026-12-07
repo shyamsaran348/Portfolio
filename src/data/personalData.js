@@ -101,6 +101,8 @@ export const personalData = {
       title: 'ERHIF: Heritage Intelligence Framework',
       slug: 'erhif-heritage-intelligence',
       featured: true,
+      // Page title when the default ("<title> case study | <name>") runs past 60 characters.
+      seoTitle: 'ERHIF case study: monument classification | Shyam Saran P',
       // Search-result description for the case-study page (160 characters or fewer).
       description:
         'Multi-task DenseNet201 that classifies 23 Indian monuments and their architectural styles, with Grad-CAM explanations. 97.47% monument accuracy.',

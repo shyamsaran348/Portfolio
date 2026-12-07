@@ -60,7 +60,7 @@ const Publications = () => (
                   <Authors text={pub.authors} />
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-graphite">
-                  <em className="font-serif text-[15px] italic text-ink/80">{pub.journal}</em>
+                  <em className="italic text-ink/80">{pub.journal}</em>
                   {pub.doi ? (
                     <>
                       {'. DOI '}
