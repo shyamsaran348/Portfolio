@@ -1,35 +1,7 @@
 import { FileText, Github, Globe } from 'lucide-react';
 import Section from '../components/Section';
 import { personalData } from '../data/personalData';
-
-// One accent per featured project, drawn from the hero palette.
-// Class names are written out in full so Tailwind can find them.
-const accents = [
-  {
-    metric: 'text-[#2340C8]',
-    panel: 'from-[#D9E1FA] to-[#EEF1FC]',
-    chip: 'bg-[#2340C8]/10 text-[#1A2F96]',
-    link: 'hover:text-[#2340C8]'
-  },
-  {
-    metric: 'text-[#6A3BC4]',
-    panel: 'from-[#E6DCFA] to-[#F4F0FD]',
-    chip: 'bg-[#6A3BC4]/10 text-[#4F2A99]',
-    link: 'hover:text-[#6A3BC4]'
-  },
-  {
-    metric: 'text-[#0B7480]',
-    panel: 'from-[#D2EDF0] to-[#ECF7F8]',
-    chip: 'bg-[#0B7480]/10 text-[#085A63]',
-    link: 'hover:text-[#0B7480]'
-  },
-  {
-    metric: 'text-[#B5306A]',
-    panel: 'from-[#F6DAE6] to-[#FCF0F5]',
-    chip: 'bg-[#B5306A]/10 text-[#8E2453]',
-    link: 'hover:text-[#B5306A]'
-  }
-];
+import { accents } from '../data/accents';
 
 const ProjectLinks = ({ project, hover = 'hover:text-cobalt' }) => {
   const links = [
@@ -79,7 +51,7 @@ const Projects = () => {
               className="grid gap-6 rounded-2xl border border-rule bg-white p-4 shadow-[0_1px_2px_rgba(21,23,28,0.04)] transition-shadow hover:shadow-[0_14px_36px_-14px_rgba(21,23,28,0.18)] md:grid-cols-12 md:gap-8 md:p-5"
             >
               <div className={`flex flex-col justify-between rounded-xl bg-gradient-to-br p-6 md:col-span-4 ${accent.panel}`}>
-                <p className={`num font-serif text-5xl leading-none tracking-tight md:text-[3.5rem] ${accent.metric}`}>
+                <p className={`num font-serif text-5xl leading-none tracking-tight md:text-[3.5rem] ${accent.text}`}>
                   {project.metric.value}
                 </p>
                 <p className="mt-3 max-w-[24ch] text-sm leading-snug text-ink/70">{project.metric.label}</p>
