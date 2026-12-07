@@ -7,8 +7,8 @@ const About = () => {
   const { education, skills, certifications } = personalData;
 
   return (
-    <Section id="background" title="Background">
-      <div className="grid gap-12 md:grid-cols-2 md:gap-10">
+    <Section id="background" title="Background" tinted>
+      <div data-reveal className="grid gap-12 md:grid-cols-2 md:gap-10">
         <div>
           <SubHeading>Education</SubHeading>
           <dl className="mt-4 space-y-5 text-[15px]">
@@ -39,7 +39,7 @@ const About = () => {
         </div>
       </div>
 
-      <div className="mt-14">
+      <div data-reveal className="mt-14">
         <SubHeading>Certifications</SubHeading>
         <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
           {certifications.map((cert) => (

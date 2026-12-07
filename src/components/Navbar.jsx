@@ -51,7 +51,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 bg-paper/90 backdrop-blur transition-[border-color] ${
+      className={`fixed inset-x-0 top-0 z-40 bg-paper/80 backdrop-blur-md transition-[border-color] ${
         scrolled || isOpen ? 'border-b border-rule' : 'border-b border-transparent'
       }`}
     >

@@ -8,7 +8,8 @@ export default {
         wash: '#F1F1EC',
         ink: '#15171C',
         graphite: '#5A606B',
-        rule: '#E3E3DE',
+        rule: '#DDDFE3',
+        mist: '#E8EDF7',
         cobalt: { DEFAULT: '#2340C8', dark: '#1A2F96' }
       },
       fontFamily: {

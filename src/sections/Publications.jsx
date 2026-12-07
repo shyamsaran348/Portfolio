@@ -17,12 +17,13 @@ const Authors = ({ text }) =>
 const Publications = () => (
   <Section
     id="research"
+    tinted
     title="Research"
     intro={`${personalData.publications.length} peer-reviewed publications. My name is in bold.`}
   >
     <ol className="space-y-10">
       {personalData.publications.map((pub, index) => (
-        <li key={pub.title} className="grid gap-x-6 sm:grid-cols-[2.5rem_1fr]">
+        <li key={pub.title} data-reveal style={{ '--i': index % 3 }} className="grid gap-x-6 sm:grid-cols-[2.5rem_1fr]">
           <span className="num hidden pt-1 text-sm text-graphite sm:block" aria-hidden="true">
             [{index + 1}]
           </span>

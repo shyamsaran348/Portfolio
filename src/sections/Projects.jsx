@@ -42,7 +42,7 @@ const Projects = () => {
     >
       <ol className="border-b border-rule">
         {featured.map((project) => (
-          <li key={project.title} className="grid gap-5 border-t border-rule py-9 first:border-t-0 first:pt-0 md:grid-cols-12 md:gap-8">
+          <li key={project.title} data-reveal className="grid gap-5 border-t border-rule py-9 first:border-t-0 first:pt-0 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-4">
               <p className="num font-serif text-5xl leading-none tracking-tight text-cobalt md:text-6xl">
                 {project.metric.value}
@@ -68,10 +68,10 @@ const Projects = () => {
         ))}
       </ol>
 
-      <h3 className="mt-14 font-sans text-base font-semibold">Other projects</h3>
+      <h3 data-reveal className="mt-14 font-sans text-base font-semibold">Other projects</h3>
       <ul className="mt-4 divide-y divide-rule border-y border-rule">
-        {others.map((project) => (
-          <li key={project.title} className="grid gap-2 py-5 md:grid-cols-12 md:gap-8">
+        {others.map((project, index) => (
+          <li key={project.title} data-reveal style={{ '--i': index % 4 }} className="grid gap-2 py-5 md:grid-cols-12 md:gap-8">
             <div className="md:col-span-4">
               <p className="font-medium">{project.title}</p>
               <p className="mt-1 text-sm text-graphite">{project.tech.join(', ')}</p>

@@ -5,7 +5,7 @@ const Experience = () => (
   <Section id="experience" title="Experience">
     <ol className="divide-y divide-rule border-y border-rule">
       {personalData.experience.map((job) => (
-        <li key={`${job.company}-${job.period}`} className="grid gap-2 py-8 md:grid-cols-12 md:gap-8">
+        <li key={`${job.company}-${job.period}`} data-reveal className="grid gap-2 py-8 md:grid-cols-12 md:gap-8">
           <p className="num text-sm text-graphite md:col-span-3 md:pt-1.5">{job.period}</p>
           <div className="md:col-span-9">
             <h3 className="text-xl font-normal tracking-tight md:text-2xl">{job.title}</h3>
