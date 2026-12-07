@@ -64,6 +64,21 @@
   mask-image: radial-gradient(ellipse 70% 75% at 75% 25%, #000 25%, transparent 75%);
 }
 
+/* Contact: dark version of the hero hues. */
+.contact-bg {
+  background:
+    radial-gradient(ellipse 60% 80% at 85% 0%, rgba(106, 59, 196, 0.45), transparent 70%),
+    linear-gradient(130deg, #0f1846 0%, #23195a 50%, #0b3540 100%);
+}
+.contact-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 80% 20%, #000 20%, transparent 75%);
+}
+
 /* Divider lines need more contrast on the tinted bands. */
 .bg-mist .border-rule,
 .bg-mist .divide-rule > :not([hidden]) ~ :not([hidden]) {
