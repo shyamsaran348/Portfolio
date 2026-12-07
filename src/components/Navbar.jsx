@@ -1,97 +1,116 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { personalData } from '../data/personalData';
+
+const navItems = [
+  { name: 'Work', id: 'work' },
+  { name: 'Research', id: 'research' },
+  { name: 'Experience', id: 'experience' },
+  { name: 'Background', id: 'background' },
+  { name: 'Contact', id: 'contact' }
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
-
-  const navItems = [
-    { name: 'Home', href: '#hero' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Publications', href: '#publications' },
-    { name: 'Services', href: '#services' },
-    { name: 'Certifications', href: '#certifications' },
-    { name: 'Contact', href: '#contact' },
-  ];
+  const [active, setActive] = useState('');
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = navItems.map(item => item.href.substring(1));
-      const scrollPosition = window.scrollY + 100;
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    );
+    navItems.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
     };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial check
-
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e) => e.key === 'Escape' && setIsOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
+
+  const linkClass = (id) =>
+    `transition-colors ${active === id ? 'text-ink' : 'text-graphite hover:text-ink'}`;
+
   return (
-    <nav className="fixed top-0 w-full bg-gray-900/80 backdrop-blur-md z-50 border-b border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center">
-            <a href="#hero" className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
-              SSP
-            </a>
-          </div>
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className={`transition-colors duration-200 ${
-                  activeSection === item.href.substring(1)
-                    ? 'text-blue-400 border-b-2 border-blue-400'
-                    : 'text-gray-300 hover:text-white'
-                }`}
-              >
-                {item.name}
-              </a>
-            ))}
-          </div>
-          <div className="md:hidden flex items-center">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-300 hover:text-white"
+    <header
+      className={`fixed inset-x-0 top-0 z-40 bg-paper/90 backdrop-blur transition-[border-color] ${
+        scrolled || isOpen ? 'border-b border-rule' : 'border-b border-transparent'
+      }`}
+    >
+      <nav className="page flex h-16 items-center justify-between" aria-label="Main">
+        <a href="#top" className="font-serif text-lg tracking-tight">
+          {personalData.name}
+        </a>
+
+        <div className="hidden items-center gap-8 text-sm md:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={linkClass(item.id)}
+              aria-current={active === item.id ? 'true' : undefined}
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+              {item.name}
+            </a>
+          ))}
+          <a href={personalData.resume} target="_blank" rel="noopener noreferrer" className="btn-secondary py-1.5">
+            Résumé
+          </a>
         </div>
-      </div>
+
+        <button
+          type="button"
+          className="-mr-2 p-2 text-ink md:hidden"
+          onClick={() => setIsOpen((v) => !v)}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+        >
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </nav>
+
       {isOpen && (
-        <div className="md:hidden">
-          <div className="px-2 pt-2 pb-3 space-y-1 bg-gray-900/95 backdrop-blur-md border-t border-gray-800">
+        <div id="mobile-menu" className="md:hidden">
+          <ul className="page flex flex-col pb-4 text-base">
             {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className={`block px-3 py-2 transition-colors duration-200 ${
-                  activeSection === item.href.substring(1)
-                    ? 'text-blue-400 bg-gray-800'
-                    : 'text-gray-300 hover:text-white'
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
-              </a>
+              <li key={item.id}>
+                <a
+                  href={`#${item.id}`}
+                  className={`block py-3 ${linkClass(item.id)}`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.name}
+                </a>
+              </li>
             ))}
-          </div>
+            <li>
+              <a href={personalData.resume} target="_blank" rel="noopener noreferrer" className="block py-3 text-cobalt">
+                Résumé (PDF)
+              </a>
+            </li>
+          </ul>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 
